@@ -1,0 +1,260 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		ABCDEF000000000000000019 /* PolarwerteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000011 /* PolarwerteApp.swift */; };
+		ABCDEF00000000000000001A /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000012 /* DashboardView.swift */; };
+		ABCDEF00000000000000001B /* DashboardModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000013 /* DashboardModel.swift */; };
+		ABCDEF00000000000000001C /* BLEAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000014 /* BLEAdapter.swift */; };
+		ABCDEF00000000000000001D /* PolestarProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000015 /* PolestarProfile.swift */; };
+		ABCDEF00000000000000001E /* SessionTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000016 /* SessionTelemetry.swift */; };
+		ABCDEF00000000000000001F /* DashboardDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000017 /* DashboardDetails.swift */; };
+		ABCDEF000000000000000020 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000018 /* Assets.xcassets */; };
+		ABCDEF000000000000000023 /* VehicleReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000021 /* VehicleReport.swift */; };
+		ABCDEF000000000000000024 /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCDEF000000000000000022 /* ReportView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		ABCDEF000000000000000006 /* Polarwerte.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Polarwerte.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABCDEF000000000000000011 /* PolarwerteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolarwerteApp.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000012 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000013 /* DashboardModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardModel.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000014 /* BLEAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEAdapter.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000015 /* PolestarProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolestarProfile.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000016 /* SessionTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTelemetry.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000017 /* DashboardDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardDetails.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ABCDEF000000000000000021 /* VehicleReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VehicleReport.swift; sourceTree = "<group>"; };
+		ABCDEF000000000000000022 /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ABCDEF00000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		ABCDEF000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				ABCDEF000000000000000003 /* Sources */,
+				ABCDEF000000000000000004 /* Resources */,
+				ABCDEF000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ABCDEF000000000000000003 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				ABCDEF000000000000000011 /* PolarwerteApp.swift */,
+				ABCDEF000000000000000012 /* DashboardView.swift */,
+				ABCDEF000000000000000013 /* DashboardModel.swift */,
+				ABCDEF000000000000000014 /* BLEAdapter.swift */,
+				ABCDEF000000000000000015 /* PolestarProfile.swift */,
+				ABCDEF000000000000000016 /* SessionTelemetry.swift */,
+				ABCDEF000000000000000017 /* DashboardDetails.swift */,
+				ABCDEF000000000000000021 /* VehicleReport.swift */,
+				ABCDEF000000000000000022 /* ReportView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		ABCDEF000000000000000004 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				ABCDEF000000000000000018 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		ABCDEF000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				ABCDEF000000000000000006 /* Polarwerte.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		ABCDEF000000000000000007 /* Polarwerte */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABCDEF00000000000000000C /* Build configuration list for PBXNativeTarget "Polarwerte" */;
+			buildPhases = (
+				ABCDEF000000000000000008 /* Sources */,
+				ABCDEF00000000000000000A /* Frameworks */,
+				ABCDEF000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Polarwerte;
+			productName = Polarwerte;
+			productReference = ABCDEF000000000000000006 /* Polarwerte.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		ABCDEF000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					ABCDEF000000000000000007 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = ABCDEF00000000000000000B /* Build configuration list for PBXProject "Polarwerte" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = ABCDEF000000000000000002;
+			productRefGroup = ABCDEF000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				ABCDEF000000000000000007 /* Polarwerte */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		ABCDEF000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ABCDEF000000000000000020 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		ABCDEF000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ABCDEF000000000000000019 /* PolarwerteApp.swift in Sources */,
+				ABCDEF00000000000000001A /* DashboardView.swift in Sources */,
+				ABCDEF00000000000000001B /* DashboardModel.swift in Sources */,
+				ABCDEF00000000000000001C /* BLEAdapter.swift in Sources */,
+				ABCDEF00000000000000001D /* PolestarProfile.swift in Sources */,
+				ABCDEF00000000000000001E /* SessionTelemetry.swift in Sources */,
+				ABCDEF00000000000000001F /* DashboardDetails.swift in Sources */,
+				ABCDEF000000000000000023 /* VehicleReport.swift in Sources */,
+				ABCDEF000000000000000024 /* ReportView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		ABCDEF00000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		ABCDEF00000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		ABCDEF00000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = TDW8Z85UD6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Polarwerte;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Polarwerte verbindet sich per Bluetooth mit deinem OBD2-Adapter und liest Messwerte deines Polestar.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.polarwerte.dashboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		ABCDEF000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = TDW8Z85UD6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Polarwerte;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Polarwerte verbindet sich per Bluetooth mit deinem OBD2-Adapter und liest Messwerte deines Polestar.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.polarwerte.dashboard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		ABCDEF00000000000000000B /* Build configuration list for PBXProject "Polarwerte" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABCDEF00000000000000000D /* Debug */,
+				ABCDEF00000000000000000E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ABCDEF00000000000000000C /* Build configuration list for PBXNativeTarget "Polarwerte" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABCDEF00000000000000000F /* Debug */,
+				ABCDEF000000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = ABCDEF000000000000000001 /* Project object */;
+}

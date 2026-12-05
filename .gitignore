@@ -1,0 +1,12 @@
+# macOS and Xcode user files
+.DS_Store
+xcuserdata/
+*.xcuserstate
+
+# Build products
+DerivedData/
+build/
+.build/
+*.app/
+*.dSYM/
+*.ipa
