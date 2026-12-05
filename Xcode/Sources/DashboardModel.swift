@@ -225,12 +225,15 @@ final class DashboardModel: ObservableObject {
             activeRoute = .battery
             message = "Warte auf den Polestar. Schalte das Fahrzeug ein."
             var preferredCharge = PolestarProfile.charge
+            var preferredDisplayCharge = PolestarProfile.displayChargeReadings[0]
             var nextHealth = Date.distantPast
+            var nextDisplayCharge = Date.distantPast
             var lastDetailPage: Page = .overview
             var nextDetail = Date.distantPast
             while !Task.isCancelled {
                 if let report = vehicleReport, report.status == .collecting {
-                    try await captureReport(report.id, preferredCharge: &preferredCharge)
+                    try await captureReport(report.id, preferredCharge: &preferredCharge,
+                                            preferredDisplayCharge: &preferredDisplayCharge)
                     continue
                 }
                 var values: [Metric: Double] = [:]
@@ -243,7 +246,7 @@ final class DashboardModel: ObservableObject {
                     readings[.power] = Sample(value: power, time: now)
                     updatePower(power, at: now)
                 }
-                values[.charge] = try await readCharge(preferred: &preferredCharge)
+                values[.charge] = try await readPreferred(&preferredCharge, from: PolestarProfile.chargeReadings)
                 if Date() >= nextHealth {
                     let health = try await read(PolestarProfile.health)
                     values[.health] = health
@@ -265,6 +268,13 @@ final class DashboardModel: ObservableObject {
                         values[reading.metric] = try await read(reading)
                     }
                     nextDetail = Date().addingTimeInterval(8)
+                }
+                if phase == .live && !scanningModules && vehicleReport?.status != .collecting
+                    && (page == .overview || page == .energy) && Date() >= nextDisplayCharge {
+                    let displayCharge = try await readPreferred(&preferredDisplayCharge,
+                                                                from: PolestarProfile.displayChargeReadings)
+                    values[.displayCharge] = displayCharge
+                    nextDisplayCharge = Date().addingTimeInterval(displayCharge == nil ? 30 : 8)
                 }
                 let hasVehicleData = !values.isEmpty
                 if let voltage = values[.dcVoltage], let current = values[.dcCurrent] {
@@ -321,9 +331,10 @@ final class DashboardModel: ObservableObject {
         return value
     }
 
-    private func readCharge(preferred: inout DiagnosticReading) async throws -> Double? {
+    private func readPreferred(_ preferred: inout DiagnosticReading,
+                               from candidates: [DiagnosticReading]) async throws -> Double? {
         if let value = try await read(preferred) { return value }
-        for reading in PolestarProfile.chargeReadings where reading.did != preferred.did {
+        for reading in candidates where reading.did != preferred.did {
             guard let value = try await read(reading) else { continue }
             preferred = reading
             return value
@@ -339,8 +350,9 @@ final class DashboardModel: ObservableObject {
         return voltage
     }
 
-    private func captureReport(_ id: UUID, preferredCharge: inout DiagnosticReading) async throws {
-        let charge = try await readCharge(preferred: &preferredCharge)
+    private func captureReport(_ id: UUID, preferredCharge: inout DiagnosticReading,
+                               preferredDisplayCharge: inout DiagnosticReading) async throws {
+        let charge = try await readPreferred(&preferredCharge, from: PolestarProfile.chargeReadings)
         guard isCapturingReport(id) else { return }
         vehicleReport?.record(charge, for: .charge)
         for reading in VehicleReport.diagnosticReadings {
@@ -348,6 +360,9 @@ final class DashboardModel: ObservableObject {
             guard isCapturingReport(id) else { return }
             vehicleReport?.record(value, for: reading.metric)
         }
+        let displayCharge = try await readPreferred(&preferredDisplayCharge, from: PolestarProfile.displayChargeReadings)
+        guard isCapturingReport(id) else { return }
+        vehicleReport?.record(displayCharge, for: .displayCharge)
         let supply = try await readSupply()
         guard isCapturingReport(id) else { return }
         vehicleReport?.record(supply, for: .supply)
@@ -430,8 +445,9 @@ final class DashboardModel: ObservableObject {
     private func updateDemo(tick: Double, now: Date) {
         let power = demoPower(tick)
         let voltage = 386 + sin(tick / 13) * 2
+        let charge = 72.4 - (tick - 45).truncatingRemainder(dividingBy: 400) / 2_000
         let values: [Metric: Double] = [
-            .charge: 72.4 - (tick - 45).truncatingRemainder(dividingBy: 400) / 2_000,
+            .charge: charge, .displayCharge: (charge + 1.6).rounded(),
             .health: 94.2, .voltage: voltage, .current: 1_000 * power / voltage,
             .power: power, .coolant: 24.6 + sin(tick / 17) / 4, .supply: 13.72,
             .coolantOutlet: 25.8, .batteryMaxTemp: 25.4, .chargeLimit: 94, .dischargeLimit: 238,

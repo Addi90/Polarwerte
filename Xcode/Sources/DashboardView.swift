@@ -201,6 +201,10 @@ struct DashboardView: View {
 
     private var chargeCard: some View {
         let charge = model.readings[.charge]?.value
+        let displayCharge = model.readings[.displayCharge]?.value
+        let displayText = displayCharge.map { number($0, digits: 1) + " %" } ?? "—"
+        let spokenCharge = charge.map { number($0, digits: 1) + " Prozent" } ?? "Nicht verfügbar"
+        let spokenDisplayCharge = displayCharge.map { number($0, digits: 1) + " Prozent" } ?? "Nicht verfügbar"
         return VStack(alignment: .leading, spacing: 13) {
             Label("Ladezustand", systemImage: "battery.75percent")
                 .font(.headline).symbolRenderingMode(.monochrome)
@@ -224,15 +228,21 @@ struct DashboardView: View {
             .frame(width: 139, height: 139)
             .frame(maxWidth: .infinity)
             .accessibilityHidden(true)
-            Text("HV-Akku · BMS")
-                .font(.caption).foregroundStyle(muted)
-                .frame(maxWidth: .infinity)
-            if model.phase == .live && model.isLastReading(.charge) { lastReadingLabel }
+            VStack(spacing: 4) {
+                Text("HV-Akku · BMS")
+                if model.phase == .live && model.isLastReading(.charge) { lastReadingLabel }
+                Text("Fahrerdisplay · \(displayText)")
+                    .monospacedDigit()
+                if model.phase == .live && model.isLastReading(.displayCharge) { lastReadingLabel }
+            }
+            .font(.caption).foregroundStyle(muted)
+            .frame(maxWidth: .infinity)
+            .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity, minHeight: 208, alignment: .topLeading)
         .panel()
         .accessibilityElement(children: .combine)
-        .accessibilityValue(charge.map { number($0, digits: 1) + " Prozent" } ?? "Nicht verfügbar")
+        .accessibilityValue("BMS \(spokenCharge), Fahrerdisplay \(spokenDisplayCharge)")
     }
 
     private var powerCard: some View {

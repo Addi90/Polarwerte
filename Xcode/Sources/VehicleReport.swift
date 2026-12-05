@@ -10,7 +10,7 @@ struct VehicleReport {
     static let diagnosticReadings = [
         PolestarProfile.voltage, PolestarProfile.current, PolestarProfile.coolant, PolestarProfile.health
     ] + PolestarProfile.energyReadings + [PolestarProfile.speed] + PolestarProfile.driveReadings
-    static let totalChecks = diagnosticReadings.count + 2 + ModuleReport.queries.count
+    static let totalChecks = diagnosticReadings.count + 3 + ModuleReport.queries.count
 
     let id = UUID()
     let startedAt: Date
@@ -115,7 +115,7 @@ private struct VehicleReportPDF {
                                digits: field.digits, index: index, top: top)
                 top += 17
             }
-            top += 10
+            top += 8
         }
         text("Fahrtmessung", x: margin, top: top, size: 13, bold: true, color: accent)
         top += 24
@@ -241,7 +241,8 @@ private struct VehicleReportPDF {
 
     private static let sections: [(title: String, fields: [Field])] = [
         ("Hochvoltakku", [
-            .init(.charge, "Ladezustand laut BMS", "%"), .init(.health, "Akkugesundheit", "%"),
+            .init(.charge, "Ladezustand laut BMS", "%"), .init(.displayCharge, "Ladezustand laut Fahrerdisplay", "%"),
+            .init(.health, "Akkugesundheit", "%"),
             .init(.voltage, "Packspannung", "V", 0), .init(.current, "Akkustrom", "A"),
             .init(.power, "Akkuleistung", "kW"), .init(.batteryMaxTemp, "Wärmster Akkusensor", "°C"),
             .init(.coolant, "Kühlmittel am Einlass", "°C"), .init(.coolantOutlet, "Kühlmittel am Auslass", "°C")

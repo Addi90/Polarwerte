@@ -24,6 +24,7 @@ Unter **Bericht → Bericht erfassen** liest Polarwerte die Fahrzeug- und Adapte
 
 - Hanterill dokumentiert die Diagnose des Polestar 2 über ENET/DoIP. Polarwerte verwendet Bluetooth LE zum Adapter und CAN zum Fahrzeug. [Hanterill-Projekt](https://github.com/NicolasKheirallah/hanterill)
 - Das CAN-Profil und die Umrechnung orientieren sich an öffentlich dokumentierten Antworten. Für den BMS-Ladezustand haben `4A89` und `4028` Vorrang vor `4801`. Bei `4028` wertet die App die ersten zwei Datenbytes des Hochvolt-Batteriesteuergeräts aus. [Polestar-2-Livedaten in polestar-diag](https://github.com/martti/polestar-diag/blob/main/crates/cma/src/live.rs) · [Pelican Polestar 2](https://pelican.clutch.engineering/cars/polestar/2/parameters) · [CAN-Beispiel](https://gist.github.com/dbjohnson/df8e8475713e67a5d319a7e115752668)
+- Die Zeile **Fahrerdisplay** liest `DA51` oder ersatzweise `DA52` am Kombiinstrument. [Polestar-2-Messdaten in polestar-diag](https://github.com/martti/polestar-diag/blob/3d8bfb049883b8c920c076ea84b0cb97af705ead/crates/cma/src/trip.rs#L251-L282)
 - [OBDLink CX BLE-Spezifikation](https://support.obdlink.com/support/solutions/articles/43000746707-obdlink-cx-adapter-notes) · [Apple Core Bluetooth](https://developer.apple.com/documentation/corebluetooth)
 
 ## Prüfungen und Build

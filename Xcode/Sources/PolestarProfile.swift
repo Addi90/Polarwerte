@@ -1,7 +1,7 @@
 import Foundation
 
 enum Metric: String, CaseIterable {
-    case charge, health, voltage, current, power, coolant, supply
+    case charge, displayCharge, health, voltage, current, power, coolant, supply
     case coolantOutlet, batteryMaxTemp, chargeLimit, dischargeLimit
     case dcVoltage, dcCurrent, dcPower, chargerTemp
     case auxiliaryVoltage, auxiliaryCurrent, auxiliaryTemp, auxiliaryCharge
@@ -90,6 +90,11 @@ enum PolestarProfile {
     static let legacyCharge = DiagnosticReading(metric: .charge, did: 0x4801, width: 2,
                                                 convert: { Double($0) / 500 }, range: 0...100)
     static let chargeReadings = [charge, alternateCharge, legacyCharge]
+    // The DIM replies contain a leading byte, the 16-bit SoC, and a trailing byte.
+    static let displayChargeReadings: [DiagnosticReading] = [0xDA51, 0xDA52].map { did in
+        .init(metric: .displayCharge, route: .instruments, did: did, offset: 1, width: 3,
+              convert: { Double($0 >> 8) / 10 }, range: 0...100)
+    }
     static let voltage = DiagnosticReading(metric: .voltage, did: 0x4803, width: 2,
                                         convert: { Double($0) }, range: 0...650)
     static let current = DiagnosticReading(metric: .current, did: 0x4802, width: 2,

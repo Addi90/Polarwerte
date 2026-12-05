@@ -4,6 +4,7 @@ import Foundation
 struct ProfileChecks {
     static func main() {
         let header = PolestarProfile.receiveHeader
+        let display = PolestarProfile.displayChargeReadings
         let tests: [(String, Bool)] = [
             ("SoH from a 2023 Polestar example", PolestarProfile.health.decode("\(header) 07 62 49 6D 00 00 24 6D") == 93.25),
             ("381 V from a 2023 Polestar example", PolestarProfile.voltage.decode("1E C6 AE 80 05 62 48 03 01 7D 00 00") == 381),
@@ -21,6 +22,14 @@ struct ProfileChecks {
                 .decode("\(header) 06 62 40 28 00 77 04") == nil),
             ("Legacy SoC decoder", PolestarProfile.legacyCharge.decode("\(header) 05 62 48 01 9C 40") == 80),
             ("Prefer current Polestar SoC sources", PolestarProfile.chargeReadings.map(\.did) == [0x4A89, 0x4028, 0x4801]),
+            ("Read 79 percent from the documented 2022 instrument cluster capture",
+             display[0].decode("1F002E80 07 62 DA 51 00 03 16 00") == 79),
+            ("DA52 is the secondary display SoC source",
+             display.map(\.command) == ["22DA51", "22DA52"] && display[1].decode("1F002E80 07 62 DA 52 00 03 24 00") == 80.4),
+            ("Display SoC rejects the wrong route, incomplete data and out-of-range values",
+             display[0].decode("\(header) 07 62 DA 51 00 03 16 00") == nil
+                && display[0].decode("1F002E80 06 62 DA 51 00 03 16") == nil
+                && display[0].decode("1F002E80 07 62 DA 51 00 03 E9 00") == nil),
             ("Negative coolant temperature", PolestarProfile.coolant.decode("\(header) 05 62 48 04 FF D3") == -4.5),
             ("Wrong ECU never yields a value", PolestarProfile.health.decode("1EC6EE80 07 62 49 6D 00 00 24 6D") == nil),
             ("Wrong DID never yields a value", PolestarProfile.voltage.decode("\(header) 05 62 48 02 01 7D") == nil),
@@ -31,7 +40,7 @@ struct ProfileChecks {
             ("Ignore out-of-range values", PolestarProfile.charge.decode("\(header) 05 62 4A 89 FF FF") == nil),
             ("Read adapter-pin voltage", ELMReply.supply("ATRV\r13.7V\r") == 13.7),
             ("Ignore invalid adapter voltage", ELMReply.supply("00.0V") == nil),
-            ("Only service 22 for vehicle queries", (PolestarProfile.chargeReadings
+            ("Only service 22 for vehicle queries", (PolestarProfile.chargeReadings + display
                 + [PolestarProfile.health, PolestarProfile.voltage, PolestarProfile.current, PolestarProfile.coolant])
                     .allSatisfy { $0.command.hasPrefix("22") }),
             ("No vehicle requests in adapter setup", PolestarProfile.setup.allSatisfy { $0.hasPrefix("AT") }),

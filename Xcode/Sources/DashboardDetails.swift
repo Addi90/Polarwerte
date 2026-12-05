@@ -28,7 +28,8 @@ struct EnergyDetailView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             DetailSection("HV-Akku", icon: "battery.75percent", columns: columns, values: [
-                reading(.charge, "Ladezustand", "%"), reading(.health, "Akkugesundheit", "%"),
+                reading(.charge, "Ladezustand laut BMS", "%"), reading(.displayCharge, "Fahrerdisplay", "%"),
+                reading(.health, "Akkugesundheit", "%"),
                 reading(.voltage, "Packspannung", "V"), reading(.current, "Akkustrom", "A"),
                 reading(.power, "Akkuleistung", "kW"), reading(.batteryMaxTemp, "Wärmster Akkusensor", "°C"),
                 reading(.coolant, "Kühlmittel am Einlass", "°C"), reading(.coolantOutlet, "Kühlmittel am Auslass", "°C")
